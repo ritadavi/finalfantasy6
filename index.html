@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Fantasy VI Online</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Fundo roxo/azul escuro inspirado no tom Steampunk/Magitek de FFVI */
+            background: linear-gradient(135deg, #0b071a 25%, #241442 50%, #0b071a 75%);
+            background-size: 400% 400%;
+            animation: ff6Bg 12s ease infinite;
+            color: #ffffff;
+            font-family: 'Press Start 2P', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 20px;
+            color: #e5b869; /* Dourado envelhecido */
+            text-shadow: 3px 3px 0px #000000, 5px 5px 0px #4b237b;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        /* Moldura refinada */
+        .game-wrapper {
+            width: 800px;
+            max-width: 100%;
+            background-color: #000000;
+            padding: 12px;
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 0 4px #4b237b, 0 20px 40px rgba(0, 0, 0, 0.9);
+            image-rendering: pixelated;
+        }
+
+        #game-container {
+            width: 100%;
+            height: 500px;
+            background-color: #000;
+            position: relative;
+            border: 2px solid #e5b869;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Botão estilizado */
+        .play-btn {
+            position: absolute;
+            z-index: 99;
+            padding: 20px 40px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 18px;
+            color: #ffffff;
+            background: linear-gradient(to bottom, #4b237b, #241442);
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 2px #e5b869, 0 10px 20px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+
+        .play-btn:hover {
+            background: linear-gradient(to bottom, #6932a8, #4b237b);
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 2px #ffffff, 0 12px 22px rgba(229, 184, 105, 0.5);
+        }
+
+        .play-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 2px #e5b869;
+        }
+
+        @keyframes ff6Bg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @media (max-width: 840px) {
+            #game-container {
+                height: 400px;
+            }
+            h1 {
+                font-size: 14px;
+            }
+            .play-btn {
+                font-size: 14px;
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>FINAL FANTASY VI GBA</h1>
+
+    <div class="game-wrapper">
+        <div id="game-container">
+            <button id="start-btn" class="play-btn" onclick="startGame()">JOGAR</button>
+            <div id="game"></div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        EJS_player = '#game';
+        EJS_core = 'gba';
+        EJS_gameName = 'Final Fantasy VI';
+        EJS_color = '#4b237b';
+        EJS_startOnLoaded = true;
+        EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+        EJS_gameUrl = 'ff6.GBA'; // Nome exato do arquivo
+        EJS_language = 'en-US';
+
+        function startGame() {
+            document.getElementById('start-btn').style.display = 'none';
+
+            const loader = document.createElement('script');
+            loader.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+            document.body.appendChild(loader);
+        }
+    </script>
+
+</body>
+</html>
